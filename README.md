@@ -1,5 +1,14 @@
 # Analytic Origin of the $`1/\log(LM)`$ Finite-Size Correction to the 4-State Potts Crossing Probability (`ORB-PHYS-75`)
 
+[![Concept DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24734715.svg)](https://doi.org/10.5281/zenodo.24734715)
+[![Version DOI (v1.0.0)](https://zenodo.org/badge/DOI/10.5281/zenodo.24734716.svg)](https://doi.org/10.5281/zenodo.24734716)
+[![Unsolved Science PR #3762](https://img.shields.io/badge/Unsolved%20Science-PR%20%233762%20(3%2F3%20CI%20PASS)-brightgreen)](https://github.com/Okidoki9903/unsolved-science/pull/3762)
+
+> **Archived Release (`v1.0.0`)**:
+> - **Concept DOI (All Versions)**: [`10.5281/zenodo.24734715`](https://doi.org/10.5281/zenodo.24734715)
+> - **Version DOI (`v1.0.0`)**: [`10.5281/zenodo.24734716`](https://doi.org/10.5281/zenodo.24734716)
+> - **Unsolved Science PR**: [`Okidoki9903/unsolved-science#3762`](https://github.com/Okidoki9903/unsolved-science/pull/3762) (OPEN, 3/3 CI PASS)
+
 A **self-contained pure Lean 4 (`v4.36.0`) core formalization** and standalone mathematical paper resolving **ORB-PHYS-75** inside OpenProblemBench (`ARXC-30110`, [`arXiv:2610.11118v1`](https://arxiv.org/abs/2610.11118v1)) — deriving from first principles the logarithmic finite-size scaling of the critical 4-state Potts spin-cluster crossing probability $`P_{L\times M}(r)`$ (`r = L/M`) under fluctuating $`\{1,2\}`$ / $`\{3,4\}`$ boundary conditions (Fukushima and Sakai, [`arXiv:1904.00406`](https://arxiv.org/abs/1904.00406)).
 
 ---
