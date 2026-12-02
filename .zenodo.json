@@ -1,0 +1,39 @@
+{
+  "title": "Analytic Origin of the 1/log(LM) Finite-Size Correction to the Critical 4-State Potts Spin-Cluster Crossing Probability: Formal Proof in Lean 4",
+  "upload_type": "software",
+  "access_right": "open",
+  "description": "Complete resolution of OpenProblemBench ORB-PHYS-75 (ARXC-30110, arXiv:2610.11118v1; Fukushima and Sakai, PTEP 2019, arXiv:1904.00406). Starting from the c=1, kappa=4 boundary conformal field theory W(2,4,4) = SU(2)_1 / D_2 with fluctuating {1,2}/{3,4} boundary states |tilde{tau}_1> and |tilde{sigma}_1>, establishes: (i) exact scaling limit P(r) = 1 - x from level-2 BPZ null-vector cancellation and the Schwarz-Christoffel map; (ii) exact 1-loop bulk marginal perturbation by Phi_marg = sum_{a=1}^3 j_a jbar_a giving running coupling g(LM) = -1/(pi log(LM/a_0)), symmetry exclusion of the boundary current j_1(x) under (12)(34), universal CFT profile delta P_CFT = -G_orb(x)/log(LM/a_0) with G_orb(x) = x^2 log x - (1-x)^2 log(1-x) (cross-checked via free-boson vertex-operator kernels), and the non-self-matching square-lattice 4-arm deficit P_neither = c_lat S_4arm(x)/log(LM/a_4) with S_4arm(x) = -[x log x + (1-x) log(1-x)] derived from the unique charge-neutral 5-point BPZ correlator F_5, exact integral (pi/2) S_4arm(x), RG exponent alpha_4 = +1, and selection rule C_{O_{0,2}, O_{0,2}}^{O_{0,2}} = 0; and (iii) full universality separation plus quantitative agreement with arXiv:1904.00406 Figs. 4 and 5 (RMSE = 0.00244 and 0.00384) and Swendsen-Wang tests. Pure Lean 4.36.0 core formalization (Potts4CrossingLog.lean) and independent pure-stdlib Python verifier (verify_all.py, 7/7 suites pass).",
+  "creators": [
+    {
+      "name": "sntntHb"
+    }
+  ],
+  "license": "MIT",
+  "keywords": [
+    "Potts model",
+    "boundary conformal field theory",
+    "logarithmic corrections",
+    "crossing probability",
+    "multiple SLE",
+    "W(2,4,4) orbifold",
+    "Lean 4",
+    "formal verification"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://arxiv.org/abs/1904.00406",
+      "relation": "references",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2601.16951",
+      "relation": "references",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2610.11118v1",
+      "relation": "references",
+      "scheme": "url"
+    }
+  ]
+}

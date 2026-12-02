@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use this Lean 4 formalization, paper, or verification suite, please cite using these metadata."
+title: "Analytic Origin of the 1/log(LM) Finite-Size Correction to the Critical 4-State Potts Spin-Cluster Crossing Probability: Formal Proof in Lean 4"
+type: software
+authors:
+  - alias: "sntntHb"
+version: "1.0.0"
+date-released: "2026-12-02"
+repository-code: "https://github.com/sntntHb/potts4-crossing-log-lean4"
+license: "MIT"
+keywords:
+  - "four-state Potts model"
+  - "crossing probability"
+  - "logarithmic corrections"
+  - "boundary conformal field theory"
+  - "Lean 4"

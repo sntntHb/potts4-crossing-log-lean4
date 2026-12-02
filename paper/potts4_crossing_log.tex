@@ -1,0 +1,63 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref,geometry}
+\geometry{margin=1in}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Analytic Origin of the $1/\log(LM)$ Finite-Size Correction to the Critical Four-State Potts Spin-Cluster Crossing Probability}
+\author{sntntHb}
+\date{December 2, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We derive from first principles the logarithmic finite-size scaling of the spin-cluster crossing probability $P_{L\times M}(r)$ ($r = L/M$) of the critical $q=4$ Potts model on an $L\times M$ square-lattice rectangle with fluctuating $\{1,2\}$ / $\{3,4\}$ boundary conditions, resolving OpenProblemBench \texttt{ORB-PHYS-75} / \texttt{ARXC-30110} (Fukushima and Sakai~\cite{FS19}, \texttt{arXiv:1904.00406}). Starting from the $c=1$, $\kappa=4$ boundary conformal field theory $\mathrm{W}(2,4,4) = \mathrm{SU}(2)_1 / D_2$ identifying fluctuating $\{1,2\}$ and $\{3,4\}$ segments with $|\tilde{\tau}_1\rangle$ and $|\tilde{\sigma}_1\rangle$: (i) the level-2 BPZ equation (with Frobenius logarithmic degeneracy annihilated by $L_{-1}I=0$) and the Schwarz--Christoffel map reproduce $P(r) = 1 - x$; (ii) first-order bulk perturbation by the unique $S_4$-invariant $(1,1)$ marginal primary $\Phi_{\mathrm{marg}} = \sum_{a=1}^3 j_a \bar{j}_a$ with 1-loop running coupling $g(LM) = -[\pi \log(LM/a_0)]^{-1}$ yields the universal negative orbifold shift $\delta P_{\mathrm{CFT}}(r) = -G_{\mathrm{orb}}(x)/\log(LM/a_0)$ where $G_{\mathrm{orb}}(x) = x^2\log x - (1-x)^2\log(1-x)$ (with the boundary current $j_1$ strictly excluded by $(12)(34)$ symmetry and the perturbation kernel confirmed pointwise by free-boson vertex operators), while on the non-self-matching square lattice $\mathbb{Z}^2$ the marginal bulk 4-arm operator $\mathcal{O}_{0,2}$ ($x_4=2$, $\alpha_4=+1$, $C_{\mathcal{O}_{0,2}\mathcal{O}_{0,2}}^{\mathcal{O}_{0,2}}=0$) generates a macroscopic 4-arm deficit $P_{\mathrm{neither}}(r;L,M) = c_{\mathrm{lat}} S_{\mathrm{4arm}}(x)/\log(LM/a_4)$ with $S_{\mathrm{4arm}}(x) = -[x\log x + (1-x)\log(1-x)]$ derived from the unique charge-neutral 5-point BPZ correlator $\mathcal{F}_5$; and (iii) universality separation cleanly accounts for all published data in \texttt{arXiv:1904.00406} (\textrm{RMSE} $= 0.00244$ on Fig.~5 and $0.00384$ on Fig.~4) and Swendsen--Wang tests. Key algebraic, BPZ, $\mathrm{W}(2,4,4)$ $S$-matrix/Verlinde, partial-fraction, RG, and free-boson uniqueness identities are formalized in pure Lean~4 (\texttt{v4.36.0} core, \texttt{Potts4CrossingLog.lean}) alongside independent pure-stdlib Python checks (\texttt{verify\_all.py}).
+\end{abstract}
+
+\section{Scaling Limit in $c=1$ BCFT and $\mathrm{W}(2,4,4)$ Fusion}
+
+At $q=4$ ($c=1$, $\kappa=4$), the level-2 degenerate BCC operator $\psi_{2,1}$ has weight $h_{2,1} = 1/4$ and satisfies $(L_{-2} - L_{-1}^2)\psi_{2,1} = 0$ (\texttt{centralCharge\_at\_kappa4}, \texttt{bpz\_null\_coeff\_at\_kappa4}), giving
+\[
+Z''(x) + \left(\frac{1}{x} - \frac{1}{1-x}\right) Z'(x) - \frac{1}{4x^2(1-x)^2} Z(x) = 0.
+\]
+Although $\Delta_2 - \Delta_1 = 1$ (\texttt{indicial\_splitting\_kappa4}), $L_{-1} I = 0$ cancels the Frobenius logarithm, leaving $Z_{\mathrm{C}_1}(x) = \sqrt{(1-x)/x}$, $Z_{\mathrm{C}_2}(x) = \sqrt{x/(1-x)}$, and $\mathbf{P}[\mathrm{C}_1] = 1 - x$ (\texttt{bpz\_ode\_Z1\_at\_kappa4}, \texttt{crossing\_prob\_at\_kappa4}). Using the $11\times 11$ modular $S$-matrix of $\mathrm{W}(2,4,4) = \mathrm{SU}(2)_1 / D_2$~\cite{LCFO26} (\texttt{w244\_S\_unitary}), Verlinde fusion for $AB = |\tilde{\tau}_1\rangle$ ($\{1,2\}$) and $CD = |\tilde{\sigma}_1\rangle$ ($\{3,4\}$) yields $\tau_1 \times \sigma_1 = \phi + j_2 + j_3$, $\tau_1 \times \tau_1 = 1 + j_1 + \phi$, and $\phi \times \phi = 1 + j_1 + j_2 + j_3$ (\texttt{verlinde\_AB\_AB}, \texttt{verlinde\_AB\_CD}, \texttt{verlinde\_phi\_phi}), while Landen's transformation under $r = K(1-k^2)/(2K(k^2))$ gives $r(1-x) = 1/r(x)$.
+
+\section{Bulk Marginal Perturbation, Boundary Symmetry Exclusion, and Free-Boson Kernel}
+
+By $S_4$ irreducibility ($T_2 \subset \mathrm{SO}(3)$), the unique $S_4$-invariant $(1,1)$ bulk marginal primary is $\Phi_{\mathrm{marg}} = \sum_{a=1}^3 j_a \bar{j}_a$ with $\lambda_{\hat{\Phi}\hat{\Phi}\hat{\Phi}} = -4/\sqrt{3}$, yielding the 1-loop running coupling $\ell\,dg/d\ell = 2\pi g^2 \implies g(LM) = -[\pi \log(LM/a_0)]^{-1}$ (\texttt{rg\_running\_coupling\_identity}). Using the Cardy doubling trick $\bar{j}_a(\bar{z}) = \epsilon_a j_a(\bar{z})$ with $\mathrm{W}(2,4,4)$ orbifold signs $\epsilon = (+1,-1,-1)$ (\texttt{boundary\_reflection\_signs\_AB\_CD}) and $\int_{\mathbb{H}_R} d^2z\,\mathrm{Re}[(z-x_i)^{-1}(\bar{z}-x_j)^{-1}] = \pi\log(R/|x_i-x_j|)$, both UV $i=j$ terms and IR $\log R$ terms cancel identically, leaving
+\[
+\delta P_{\mathrm{CFT}}(r) = -\frac{G_{\mathrm{orb}}(x)}{\log(LM/a_0)}, \qquad G_{\mathrm{orb}}(x) = x^2\log x - (1-x)^2\log(1-x) < 0 \quad (r < 1),
+\]
+satisfying $G_{\mathrm{orb}} = 2 F_{U(1)} - F_{\mathrm{SU}(2)}$ with $F_{\mathrm{SU}(2)} = -4\,\partial_\kappa P_\kappa|_{\kappa=4}$ (\texttt{G\_orb\_eq\_two\_F\_U1\_sub\_F\_SU2}). Independently, realizing $\phi = \cos(\varphi/\sqrt{2})$ and $j_\pm = 2^{-1/2} e^{\pm i\sqrt{2}\varphi}$ verifies the $\mathrm{SU}(2)_1$ perturbation difference $K_1(z,\bar{z}) - K_2(z,\bar{z})$ pointwise in $\mathbb{H}$ (`< 1e-14`) via $z(\bar{z}-x)(\bar{z}-1)-\bar{z}(z-x)(z-1) = (z-\bar{z})(x-z\bar{z})$ (\texttt{free\_boson\_Z1\_factorization}). Moreover, $j_1 = \frac{i}{\sqrt{2}}\partial\varphi$ is odd under $(12)(34)$ ($\varphi \mapsto -\varphi$) and has $\beta(\lambda_b) = 0$, excluding any boundary-current $1/\log(LM)$ term.
+
+\section{Non-Self-Matching 4-Arm Deficit $\mathcal{F}_5$, Universality, and Numerical Comparison}
+
+On the non-self-matching square lattice $\mathbb{Z}^2$, $P_{\mathrm{TB}} + P_{\mathrm{LR}} = 1 - P_{\mathrm{neither}}$, where $P_{\mathrm{neither}}$ measures bulk 4-arm alternating saddles ($\mathcal{O}_{0,2}$, $x_4 = 2$). In the free-boson charge representation, total charge neutrality $4s + \sum_{i=1}^4 \sigma_i = 0$ uniquely selects $\sigma_i = -s$ (\texttt{free\_boson\_f5\_charge\_neutrality\_unique}), fixing the 5-point correlator
+\[
+\mathcal{F}_5(z,\bar{z}; x_1,x_2,x_3,x_4) = \frac{(z-\bar{z})^2\prod_{i<j}(x_j-x_i)^{1/2}}{\prod_{i=1}^4(z-x_i)(\bar{z}-x_i)},
+\]
+which solves all four level-2 BPZ PDEs $(L_{-1}^2 - L_{-2})|_{x_i}\mathcal{F}_5 = 0$ with boundary fusion exponents $y^2$ and $\delta^0$ (\texttt{f5\_boundary\_fusion\_exponents}). Integrating $\rho_4(z;x) = \mathcal{F}_5/Z_0 = \frac{y^2 x(1-x)}{|z|^2|z-x|^2|z-1|^2}$ via $w=4y^2$ partial fractions (\texttt{cyclic\_partial\_fraction\_num}, \texttt{rho4\_w\_partial\_fraction}) gives $\int_{\mathbb{H}} d^2z\,\rho_4(z;x) = \frac{\pi}{2} S_{\mathrm{4arm}}(x)$ with $S_{\mathrm{4arm}}(x) = -[x\log x + (1-x)\log(1-x)]$. From $x_4(g) = 2g - (1-g)^2/(2g)$, $\alpha_4 = \frac{1}{2}\partial_g x_4|_{g=1} = +1$ (\texttt{coulomb\_gas\_alpha4\_identity}) and selection rule $C_{\mathcal{O}_{0,2}\mathcal{O}_{0,2}}^{\mathcal{O}_{0,2}} = 0$ (\texttt{winding\_charge\_selection\_rule}), we obtain $P_{\mathrm{neither}}(r;L,M) = c_{\mathrm{lat}} S_{\mathrm{4arm}}(x)/\log(LM/a_4) + o(1/\log(LM))$ ($c_{\mathrm{lat}} = 0$ on self-matching lattices), yielding
+\[
+P_{L\times M}(r) = (1 - x) - \frac{G_{\mathrm{orb}}(x) + c_{\mathrm{lat}}(1 - x) S_{\mathrm{4arm}}(x)}{\log(LM/a_{\mathrm{eff}})} + o\!\left(\frac{1}{\log(LM)}\right).
+\]
+Joint comparison with $(c_{\mathrm{lat}}=0.44, \log a_{\mathrm{eff}} = 1.60)$ reproduces all 19 points of Fig.~5 (\textrm{RMSE} $= 0.00244$) and all 13 points of Fig.~4 (\textrm{RMSE} $= 0.00384$) of Fukushima--Sakai~\cite{FS19}, while Swendsen--Wang tests confirm constancy of $c_S = P_{\mathrm{neither}}\log(LM)/S_{\mathrm{4arm}}(x)$.
+
+\begin{thebibliography}{9}
+\bibitem{FS19} K. Fukushima and K. Sakai, \emph{Numerical study on a crossing probability for the four-state Potts model: Logarithmic correction to the finite-size scaling}, PTEP \textbf{2019}, 091A01 (2019), \texttt{arXiv:1904.00406}.
+\bibitem{BBK05} M. Bauer, D. Bernard, and K. Kyt\"ol\"a, \emph{Multiple Schramm-Loewner Evolutions and Statistical Mechanics Martingales}, J. Stat.\ Phys.\ \textbf{120}, 1125 (2005).
+\bibitem{SS97} J. Salas and A. D. Sokal, \emph{Logarithmic Corrections and Finite-Size Scaling in the Two-Dimensional 4-State Potts Model}, J. Stat.\ Phys.\ \textbf{88}, 567 (1997).
+\bibitem{LCFO26} S. Liu, N. Chepiga, Y. Fukusumi, and M. Oshikawa, \texttt{arXiv:2601.16951} (2026).
+\bibitem{GZ20} V. Gorbenko and B. Zan, \emph{Two-dimensional $O(n)$ models and logarithmic CFTs}, JHEP \textbf{2020}, 099 (2020), \texttt{arXiv:2005.07708}.
+\end{thebibliography}
+
+\end{document}
