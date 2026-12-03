@@ -1,5 +1,7 @@
 # Analytic Origin of the $`1/\log(LM)`$ Finite-Size Correction to the 4-State Potts Crossing Probability (`ORB-PHYS-75`)
 
+[![Verify Lean 4](https://github.com/sntntHb/potts4-crossing-log-lean4/actions/workflows/verify.yml/badge.svg)](https://github.com/sntntHb/potts4-crossing-log-lean4/actions/workflows/verify.yml)
+
 [![Concept DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24734715.svg)](https://doi.org/10.5281/zenodo.24734715)
 [![Version DOI (v1.0.0)](https://zenodo.org/badge/DOI/10.5281/zenodo.24734716.svg)](https://doi.org/10.5281/zenodo.24734716)
 [![Unsolved Science PR #3762](https://img.shields.io/badge/Unsolved%20Science-PR%20%233762%20(3%2F3%20CI%20PASS)-brightgreen)](https://github.com/Okidoki9903/unsolved-science/pull/3762)
